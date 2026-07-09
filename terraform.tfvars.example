@@ -1,0 +1,30 @@
+project_name      = "rica"
+identity_store_id = "d-xxxxxxxxxx"
+sso_instance_arn  = "arn:aws:sso:::instance/ssoins-xxxxxxxxxxxxxxxx"
+
+rds_instances = {
+  "my-db" = {
+    host             = "my-db.cluster-xxx.eu-central-1.rds.amazonaws.com"
+    port             = 5432
+    engine           = "postgres"
+    admin_secret_arn = "arn:aws:secretsmanager:eu-central-1:111111111111:secret:my-db-admin-xxxxx"
+  }
+}
+
+permission_set_mappings = {
+  "arn:aws:sso:::permissionSet/ssoins-xxxxxxxxxxxxxxxx/ps-xxxxxxxxxxxxxxxx" = {
+    db_role    = "read_write"
+    db_targets = ["my-db"]
+  }
+}
+
+lambda_vpc_subnet_ids         = ["subnet-xxx", "subnet-yyy"]
+lambda_vpc_security_group_ids = ["sg-xxx"]
+
+drift_detection_schedule = "rate(6 hours)"
+
+tags = {
+  Project     = "rica"
+  Environment = "production"
+  ManagedBy   = "terraform"
+}
