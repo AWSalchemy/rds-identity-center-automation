@@ -90,8 +90,6 @@ def get_assigned_usernames(permission_set_arn):
         # We need the SSO instance ARN - derive from permission set ARN
         instance_arn = extract_instance_arn(permission_set_arn)
 
-        accounts_paginator = sso_admin.get_paginator("list_permission_set_provisioning_status")
-
         # List accounts for this permission set
         for page in paginator.paginate(
             InstanceArn=instance_arn,

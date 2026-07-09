@@ -69,8 +69,7 @@ def lambda_handler(event, context):
             logger.warning(f"Unknown RDS target: {target_name}")
             continue
 
-        instance = RDS_INSTANCES[target_name]
-        provisioner = get_provisioner(instance)
+        provisioner = get_provisioner(RDS_INSTANCES[target_name])
 
         for username in usernames:
             if action == "provision":
@@ -127,7 +126,6 @@ def attach_rds_connect_policy(permission_set_arn, db_targets, usernames):
     for target_name in db_targets:
         if target_name not in RDS_INSTANCES:
             continue
-        instance = RDS_INSTANCES[target_name]
         for username in usernames:
             resources.append(
                 f"arn:aws:rds-db:{REGION}:{ACCOUNT_ID}:dbuser:*/{username}"
